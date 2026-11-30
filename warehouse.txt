@@ -1,10 +1,6 @@
 {
     "urls": [
         {
-            "url": "https://gh-proxy.org/https://github.com/Supprise0901/api/blob/main/tiantian.json",
-            "name": "👖天天&巧计"
-        },
-        {
             "url": "https://gh-proxy.org/https://github.com/Supprise0901/api/blob/main/api.json",
             "name": "👖api"
         },
@@ -13,8 +9,12 @@
             "name": "👖baxian"
         },
         {
-            "url": "http://cdn.qiaoji8.com/tvbox.json",
-            "name": "👖天天"
+            "url": "https://gh-proxy.org/https://github.com/Supprise0901/api/blob/main/jike.json",
+            "name": "👖极客"
+        },
+        {
+            "url": "https://gh-proxy.org/https://github.com/Supprise0901/api/blob/main/tiantian.json",
+            "name": "👖天天&巧计"
         },
         {
             "url": "https://api.hgyx.vip/hgyx.json",
