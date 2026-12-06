@@ -5,6 +5,9 @@ import os
 import threading
 import time
 import sys
+import socket
+import ipaddress
+from urllib.parse import urlparse
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.chrome.options import Options
@@ -89,7 +92,26 @@ def get_url(name):
     return m3u8_list
 
 
+def is_safe_url(url):
+    # 校验协议并拒绝解析到内网/本地地址的URL，防止SSRF
+    try:
+        parsed = urlparse(url)
+        if parsed.scheme not in ('http', 'https') or not parsed.hostname:
+            return False
+        ip = socket.gethostbyname(parsed.hostname)
+        ip_obj = ipaddress.ip_address(ip)
+        if ip_obj.is_private or ip_obj.is_loopback or ip_obj.is_link_local \
+                or ip_obj.is_reserved or ip_obj.is_multicast or ip_obj.is_unspecified:
+            return False
+        return True
+    except Exception:
+        return False
+
+
 def download_m3u8(url, name, initial_url=None):
+    if not is_safe_url(url):
+        print(f"{url}\nError: 非法或不安全的URL，已拒绝请求")
+        return
     try:
         # 下载M3U8文件
         # with requests.get(url, timeout=10) as response:
@@ -120,6 +142,9 @@ def download_m3u8(url, name, initial_url=None):
         for i, segment in enumerate(segments[:3]):
             start_time = time.time()
             segment_url = url.rsplit('/', 1)[0] + '/' + segment
+            if not is_safe_url(segment_url):
+                print(f"{segment_url}\nError: 非法或不安全的URL，已拒绝请求")
+                continue
             response = requests.get(segment_url)
             end_time = time.time()
 
