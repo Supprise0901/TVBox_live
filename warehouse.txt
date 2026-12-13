@@ -17,6 +17,10 @@
             "name": "👖天天&巧计"
         },
         {
+            "url": "https://gh-proxy.org/https://github.com/Supprise0901/api/blob/main/qiaoqiao.json",
+            "name": "👖qiaoqiao"
+        },
+        {
             "url": "https://api.hgyx.vip/hgyx.json",
             "name": "👖HG"
         },
